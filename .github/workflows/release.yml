@@ -56,7 +56,7 @@ jobs:
           echo "Validated $RELEASE_TAG. Tag-triggered runs publish the GitHub Release after the assets pass validation."
 
       - name: Setup Go
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
@@ -83,7 +83,7 @@ jobs:
           version: 11.20.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: pnpm
@@ -143,7 +143,7 @@ jobs:
         run: bash deploy/tests/update-service-test.sh release-assets "${RELEASE_TAG#v}"
 
       - name: Upload build artifacts to workflow run
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sub3api-${{ env.RELEASE_TAG }}-release-assets
           path: release-assets/*
@@ -162,7 +162,7 @@ jobs:
     env:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: sub3api-${{ env.RELEASE_TAG }}-release-assets
       - name: Run packaged binary on matching host
@@ -199,7 +199,7 @@ jobs:
           curl --retry 20 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:18080/health
           docker stop smoke
           docker save sub3api:ci | gzip -1 > "$RUNNER_TEMP/image.tar.gz"
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: image-${{ matrix.arch }}
           path: ${{ runner.temp }}/image.tar.gz
@@ -224,11 +224,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: sub3api-${{ env.RELEASE_TAG }}-release-assets
           path: release-assets
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: image-*
           path: images
